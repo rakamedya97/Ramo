@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Radyo Nasıl Çalışır?</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#08111f;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh}
+    #app{width:min(96vw,960px)}
+    #video{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#10243f,#162f58);border-radius:18px;box-shadow:0 20px 60px #0008}
+    .scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.98);transition:.8s}
+    .scene.active{opacity:1;transform:scale(1)}
+    h1{margin:0 6%;font-size:clamp(28px,6vw,62px);text-align:center;text-shadow:0 4px 20px #0008}
+    .accent{color:#67d8ff}.tiny{font-size:clamp(16px,3vw,29px);margin-top:20px;text-align:center}.ribbon{position:absolute;bottom:85px;left:5%;right:5%;text-align:center;font-size:clamp(17px,2.5vw,28px);font-weight:700;text-shadow:0 2px 8px #000}
+    .person{position:absolute;bottom:60px;width:31%;height:65%;border-radius:22px 22px 8px 8px;background:#152d50;border:2px solid #67d8ff33;padding:20px;text-align:center}.person.left{left:3%}.person.mid{left:34.5%}.person.right{right:3%}.portrait{height:80px;width:80px;margin:10px auto;border-radius:50%;background:#67d8ff22;border:2px solid #67d8ff;display:grid;place-items:center;font-size:42px}.name{font-weight:bold;color:#67d8ff;font-size:clamp(14px,2vw,23px)}
+    .flow{display:flex;align-items:center;justify-content:center;gap:20px;width:86%}.box{flex:1;min-width:0;border:2px solid #67d8ff;border-radius:14px;padding:20px 8px;text-align:center;background:#09182a99;font-weight:bold;font-size:clamp(13px,2vw,24px)}.arrow{color:#67d8ff;font-size:clamp(22px,4vw,44px)}
+    .wave{position:absolute;width:42%;height:180px;top:36%;left:29%;border:5px solid #67d8ff;border-radius:50%;clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%);animation:pulse 1.6s infinite}.wave.two{transform:scale(.75);animation-delay:.25s}.wave.three{transform:scale(.5);animation-delay:.5s}@keyframes pulse{50%{opacity:.25}}
+    .radio{width:280px;height:170px;border-radius:20px;background:#26384e;border:6px solid #d4a95a;box-shadow:0 15px 30px #0008;position:relative}.dial{position:absolute;top:25px;left:35px;width:210px;height:30px;background:#07111d;border-radius:5px}.knob{position:absolute;bottom:26px;width:66px;height:66px;border-radius:50%;background:#d4a95a;border:8px solid #8e682f}.knob.left{left:35px}.knob.right{right:35px}.speaker{position:absolute;bottom:29px;left:116px;width:48px;height:48px;border-radius:50%;background:repeating-radial-gradient(circle,#b9c4d3 0 3px,#53647a 4px 7px)}
+    .controls{display:flex;gap:12px;margin-top:14px}.controls button{border:0;border-radius:999px;padding:12px 20px;background:#67d8ff;color:#08111f;font-weight:bold;cursor:pointer}.controls button:last-child{background:#26384e;color:white}.progress{height:5px;background:#26384e;border-radius:99px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#67d8ff}
+  </style>
+</head>
+<body>
+<div id="app">
+  <main id="video" aria-label="Radyo nasıl çalışır animasyonu">
+    <section class="scene" data-start="0" data-end="5"><h1>RADYO<br><span class="accent">NASIL ÇALIŞIR?</span></h1></section>
+    <section class="scene" data-start="5" data-end="15">
+      <div class="person left"><div class="portrait">∿</div><div class="name">Maxwell</div><div class="tiny">Dalgaları öngördü</div></div>
+      <div class="person mid"><div class="portrait">⚡</div><div class="name">Hertz</div><div class="tiny">Dalgaları üretti</div></div>
+      <div class="person right"><div class="portrait">📡</div><div class="name">Marconi</div><div class="tiny">Mesafeyi aşırdı</div></div>
+    </section>
+    <section class="scene" data-start="15" data-end="25"><div class="flow"><div class="box">🎙️ SES</div><div class="arrow">→</div><div class="box">⚡ ELEKTRİK</div><div class="arrow">→</div><div class="box">📡 TAŞIYICI DALGA</div></div><div class="ribbon">Verici sesi frekansa bağlar ve yayınlar</div></section>
+    <section class="scene" data-start="25" data-end="38"><div class="wave"></div><div class="wave two"></div><div class="wave three"></div><div class="radio"><div class="dial"></div><div class="knob left"></div><div class="speaker"></div><div class="knob right"></div></div><div class="ribbon">Antene gelen dalgalar içerden istenen frekansı bulur</div></section>
+    <section class="scene" data-start="38" data-end="50"><div class="flow"><div class="box">📡 ANTEN</div><div class="arrow">→</div><div class="box">◎ AYAR &amp; AYRIŞTIRMA</div><div class="arrow">→</div><div class="box">🔊 SES</div></div><div class="ribbon">Sinyal ayrıştırılır ve hoparlörle güçlendirilir</div></section>
+    <section class="scene" data-start="50" data-end="60"><h1>ALIR · AYIRIR · GÜÇLENDİRİR<br><span class="accent">RADYO EDER</span></h1></section>
+  </main>
+  <div class="controls"><button id="play">Oynat</button><button id="restart">Başa dön</button></div>
+  <div class="progress"><i id="bar"></i></div>
+</div>
+<script>
+const duration=60, bar=document.querySelector('#bar'), scenes=[...document.querySelectorAll('.scene')];
+let start=0, raf, playing=false;
+function tick(now){if(!start)start=now; const elapsed=(now-start)/1000;if(elapsed>=duration){playing=false;start=0;elapsed=duration} update(elapsed); if(playing)raf=requestAnimationFrame(tick)}
+function update(t){bar.style.width=(t/duration*100)+'%';scenes.forEach(s=>s.classList.toggle('active',t>=+s.dataset.start&&t<+s.dataset.end))}
+function play(){if(playing)return; playing=true; const width=parseFloat(bar.style.width)||0; start=performance.now()-width/100*duration*1000; raf=requestAnimationFrame(tick)}
+function pause(){playing=false;cancelAnimationFrame(raf)}
+document.querySelector('#play').onclick=()=>{if(playing){pause();document.querySelector('#play').textContent='Devam'}else{document.querySelector('#play').textContent='Duraklat';play()}};
+document.querySelector('#restart').onclick=()=>{pause();start=0;bar.style.width='0%';update(0);document.querySelector('#play').textContent='Oynat'};
+update(0);
+setTimeout(()=>document.querySelector('#play').click(),400);
+</script>
+</body>
+</html>
